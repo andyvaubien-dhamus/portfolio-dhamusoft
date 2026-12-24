@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 810 540" width="810" height="540">
+  <rect width="810" height="540" fill="#003399"/>
+  <defs>
+    <g id="ue-star">
+      <polygon points="0,-30 8.817,-9.27 34.636,-9.27 13.727,5.927 21.708,30.344 0,14.618 -21.708,30.344 -13.727,5.927 -34.636,-9.27 -8.817,-9.27" fill="#FFCC00"/>
+    </g>
+  </defs>
+  <use xlink:href="#ue-star" x="405" y="90"/>
+  <use xlink:href="#ue-star" x="405" y="450"/>
+  <use xlink:href="#ue-star" x="225" y="270"/>
+  <use xlink:href="#ue-star" x="585" y="270"/>
+  <use xlink:href="#ue-star" x="495" y="114.1"/>
+  <use xlink:href="#ue-star" x="560.9" y="180"/>
+  <use xlink:href="#ue-star" x="560.9" y="360"/>
+  <use xlink:href="#ue-star" x="495" y="425.9"/>
+  <use xlink:href="#ue-star" x="315" y="425.9"/>
+  <use xlink:href="#ue-star" x="249.1" y="360"/>
+  <use xlink:href="#ue-star" x="249.1" y="180"/>
+  <use xlink:href="#ue-star" x="315" y="114.1"/>
+</svg>
