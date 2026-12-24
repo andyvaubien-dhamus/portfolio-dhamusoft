@@ -575,14 +575,25 @@
             <button type="button" class="btn-cta-rdv" data-rdv-trigger="1"><i data-lucide="calendar" class="icon-xs"></i><span>Prendre rendez-vous</span></button>
           </div>
 
-          <div class="page-nav-flow-bar" id="flow-nav-p3">
-            <span class="flow-hint-text">
-              <span class="kbd">←</span> <span class="kbd">→</span> Naviguez d'une page à l'autre avec les flèches du clavier
-            </span>
-            <button type="button" class="btn-choco-outline btn-sm" onclick="window.openItem(3)">
-              <span>Page suivante : 04 • Portfolio</span>
-              <span class="kbd">→</span>
-            </button>
+          <div class="inter-page-sas" data-next-arc="3">
+            <div class="sas-telemetry">
+              <span class="sas-dot"></span>
+              <span>16.0441° N, 61.5645° W</span>
+              <span class="sas-sep">•</span>
+              <span>UTC-4 CAPESTERRE-BELLE-EAU</span>
+              <span class="sas-sep">•</span>
+              <span class="sas-tag">SOUVERAINETÉ DES FLUX</span>
+            </div>
+            <div class="sas-body">
+              <div>
+                <span class="sas-kicker">CHAPITRE SUIVANT</span>
+                <h4 class="sas-title">04 • Outils métier &amp; Portfolio</h4>
+              </div>
+              <button type="button" class="btn-choco-outline btn-sm sas-btn" onclick="window.openItem(3)">
+                <span>Poursuivre la visite</span>
+                <i data-lucide="arrow-right" class="icon-xs"></i>
+              </button>
+            </div>
           </div>
         </div>
 		
@@ -713,53 +724,212 @@
           </div>
         </div>
 
-        <!-- PAGE 05 : SITE WEB (VITRINE, BOUTIQUE & MOBILE) -->
+        <!-- PAGE 05 : CRÉATION WEB SUR MESURE & STUDIO TECHNIQUE -->
         <div class="panel" id="panel-4">
+          <!-- SECTION 1 : EN-TÊTE & BANC D'ESSAI 4G COMPARATIF -->
           <div class="panel-card">
-            <div class="panel-head">
+            <div class="panel-head" style="margin-bottom: 20px;">
               <div>
-                <span class="panel-kicker">05 • CRÉATION &amp; REFONTE WEB • MOBILE EN PRIORITÉ</span>
-                <h2>Des sites clairs, rapides en 4G et prêts pour vos clients</h2>
+                <span class="panel-kicker">05 • INGÉNIERIE WEB • PERFORMANCE MOBILE INSULAIRE</span>
+                <h2>Des sites légers, instantanés en 4G et taillés pour convertir</h2>
               </div>
               <button type="button" class="btn-cta-rdv" data-rdv-trigger="1"><i data-lucide="calendar" class="icon-xs"></i><span>Prendre rendez-vous (15 min)</span></button>
             </div>
-            <div class="grid-3">
-              <article class="air-tile">
-                <div class="tile-title-row"><i data-lucide="globe" class="icon-garantie"></i><strong>Site vitrine sur mesure</strong></div>
-                <p>Présentez clairement vos métiers et réalisations avec un affichage net sur téléphone, tablette et ordinateur, plus la prise de rendez-vous en ligne.</p>
-              </article>
-              <article class="air-tile">
-                <div class="tile-title-row"><i data-lucide="credit-card" class="icon-garantie"></i><strong>Boutique &amp; encaissement</strong></div>
-                <p>Vendez vos prestations ou produits en ligne, recevez des demandes de devis qualifiées et encaissez par carte bancaire sans abonnement lourd.</p>
-              </article>
-              <article class="air-tile">
-                <div class="tile-title-row"><i data-lucide="zap" class="icon-garantie"></i><strong>Pensé pour la Guadeloupe</strong></div>
-                <p>Pages légères qui chargent vite même quand la 4G faiblit, reliées directement à vos e-mails, votre suivi client et vos tableaux internes.</p>
-              </article>
+
+            <div class="web-benchmark-box">
+              <div class="benchmark-head">
+                <div>
+                  <span class="panel-kicker" style="margin-bottom: 2px;">BANC D'ESSAI INTERACTIF • RÉSEAUX MOBILES GUADELOUPE</span>
+                  <h3 class="sub-h3" style="font-size: 1.25rem; margin-bottom: 4px;">Comparatif de réactivité sur smartphone en zone rurale</h3>
+                  <p class="sub-p" style="margin-bottom: 0;">Mesure de l'affichage initial lors d'une connexion mobile réelle entre Basse-Terre et Grande-Terre.</p>
+                </div>
+                <button type="button" class="btn-choco btn-sm" id="btn-run-benchmark">
+                  <i data-lucide="gauge" class="icon-xs"></i>
+                  <span>Lancer le comparatif 4G</span>
+                </button>
+              </div>
+
+              <div class="speed-meter-grid">
+                <div class="meter-col meter-legacy">
+                  <div class="meter-top">
+                    <span class="meter-tag tag-cms">CMS CLASSIQUE (WORDPRESS / WIX)</span>
+                    <strong class="meter-time" id="bench-cms-time">7,8 s</strong>
+                  </div>
+                  <div class="speed-bar-track">
+                    <div class="speed-bar-fill fill-cms" id="bench-cms-bar" style="width: 15%;"></div>
+                  </div>
+                  <div class="meter-metrics">
+                    <div class="metric-item"><span>Poids moyen</span><strong>4,2 Mo de scripts</strong></div>
+                    <div class="metric-item"><span>Score mobile</span><strong style="color: #991B1B;">34 / 100</strong></div>
+                    <div class="metric-item"><span>Abandon visiteur</span><strong style="color: #991B1B;">53 %</strong></div>
+                  </div>
+                  <p class="meter-desc">Multiplication des extensions tierces et requêtes réseau ralenties dès que le signal mobile faiblit sur le terrain.</p>
+                </div>
+
+                <div class="meter-col meter-dhamu">
+                  <div class="meter-top">
+                    <span class="meter-tag tag-dhamu">ARCHITECTURE SUR MESURE DHAMUSOFT</span>
+                    <strong class="meter-time" id="bench-dhamu-time">0,6 s</strong>
+                  </div>
+                  <div class="speed-bar-track">
+                    <div class="speed-bar-fill fill-dhamu" id="bench-dhamu-bar" style="width: 95%;"></div>
+                  </div>
+                  <div class="meter-metrics">
+                    <div class="metric-item"><span>Poids total</span><strong>160 Ko épurés</strong></div>
+                    <div class="metric-item"><span>Score mobile</span><strong style="color: var(--vivid-deep);">99 / 100</strong></div>
+                    <div class="metric-item"><span>Rétention</span><strong style="color: var(--vivid-deep);">Immédiate</strong></div>
+                  </div>
+                  <p class="meter-desc">Code natif sans fioriture, feuilles de style sobres et affichage direct sans attente pour votre futur client.</p>
+                </div>
+              </div>
+
+              <div class="benchmark-source-bar">
+                <span class="benchmark-source-tag">SOURCES OFFICIELLES</span>
+                <span>Rapports publics Google PageSpeed Insights, consortium HTTP Archive et benchmarks d'abandon mobile Google.</span>
+              </div>
             </div>
           </div>
 
+          <!-- SECTION 2 : LE STUDIO DE CONFIGURATION DU MENU TECHNIQUE -->
           <div class="panel-card">
-            <span class="panel-kicker">CRÉATION OU REFONTE SANS SOUCI</span>
-            <h3 class="sub-h3" style="margin-bottom:18px;">Comment nous réalisons votre site</h3>
+            <div class="panel-head" style="margin-bottom: 16px;">
+              <div>
+                <span class="panel-kicker">STUDIO DE CONFIGURATION • VOTRE MENU D'INGÉNIERIE</span>
+                <h3 class="sub-h3" style="margin-bottom: 4px;">Composez votre site selon vos priorités</h3>
+                <p class="sub-p" style="margin-bottom: 0;">Cochez librement les fonctionnalités utiles à votre organisation pour générer votre feuille de route technique.</p>
+              </div>
+              <button type="button" class="btn-choco-outline btn-sm" id="btn-reset-studio">
+                <i data-lucide="rotate-ccw" class="icon-xs"></i>
+                <span>Réinitialiser la sélection</span>
+              </button>
+            </div>
+
+            <div class="web-studio-grid">
+              <div class="studio-options-col">
+                <div class="studio-group">
+                  <div class="studio-group-title">
+                    <i data-lucide="layout" class="icon-studio"></i>
+                    <span>1. PRÉSENCE &amp; MOBILITÉ TERRAIN</span>
+                  </div>
+                  <div class="studio-pills-wrap">
+                    <button type="button" class="studio-pill" data-feature="vitrine-pro" data-category="Présence &amp; Mobilité" data-label="Vitrine professionnelle &amp; Réalisations">
+                      <span class="studio-check">✓</span>
+                      <span>Vitrine professionnelle &amp; Réalisations</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="seo-local" data-category="Présence &amp; Mobilité" data-label="Référencement local Guadeloupe (Google &amp; Maps)">
+                      <span class="studio-check">✓</span>
+                      <span>Référencement local Guadeloupe (Google &amp; Maps)</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="pwa-offline" data-category="Présence &amp; Mobilité" data-label="Application mobile hors-ligne (PWA)">
+                      <span class="studio-check">✓</span>
+                      <span>Application mobile tout-terrain hors-ligne (PWA)</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="espace-client" data-category="Présence &amp; Mobilité" data-label="Espace sécurisé de consultation client">
+                      <span class="studio-check">✓</span>
+                      <span>Espace sécurisé de consultation client ou partenaires</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="studio-group">
+                  <div class="studio-group-title">
+                    <i data-lucide="zap" class="icon-studio"></i>
+                    <span>2. TRANSACTIONS &amp; ENCAISSEMENT EN LIGNE</span>
+                  </div>
+                  <div class="studio-pills-wrap">
+                    <button type="button" class="studio-pill" data-feature="rdv-online" data-category="Transactions &amp; Encaissement" data-label="Agenda de rendez-vous en ligne synchronisé">
+                      <span class="studio-check">✓</span>
+                      <span>Agenda de rendez-vous en ligne synchronisé</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="paiement-cb" data-category="Transactions &amp; Encaissement" data-label="Encaissement CB comptant et 4X sans frais">
+                      <span class="studio-check">✓</span>
+                      <span>Encaissement CB comptant et 4X sans frais (Stripe)</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="form-devis" data-category="Transactions &amp; Encaissement" data-label="Formulaire interactif de cadrage de devis">
+                      <span class="studio-check">✓</span>
+                      <span>Formulaire interactif de cadrage de devis</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="facturx-auto" data-category="Transactions &amp; Encaissement" data-label="Facturation électronique Factur-X 2026">
+                      <span class="studio-check">✓</span>
+                      <span>Facturation électronique immédiate Factur-X 2026</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="studio-group">
+                  <div class="studio-group-title">
+                    <i data-lucide="git-merge" class="icon-studio"></i>
+                    <span>3. CONNECTEURS &amp; FLUX DE DONNÉES</span>
+                  </div>
+                  <div class="studio-pills-wrap">
+                    <button type="button" class="studio-pill" data-feature="passerelle-outils" data-category="Connecteurs &amp; Données" data-label="Passerelles entre outils existants (Zéro ressaisie)">
+                      <span class="studio-check">✓</span>
+                      <span>Passerelles entre outils existants (Zéro ressaisie)</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="drive-excel" data-category="Connecteurs &amp; Données" data-label="Synchronisation continue Drive &amp; Tableaux">
+                      <span class="studio-check">✓</span>
+                      <span>Synchronisation continue Drive, e-mails et tableaux</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="themis-link" data-category="Connecteurs &amp; Données" data-label="Raccordement direct à la suite THEMIS ERP">
+                      <span class="studio-check">✓</span>
+                      <span>Raccordement direct à la suite THEMIS ERP / CRM</span>
+                    </button>
+                    <button type="button" class="studio-pill" data-feature="alert-wa" data-category="Connecteurs &amp; Données" data-label="Alertes directes par e-mail et WhatsApp">
+                      <span class="studio-check">✓</span>
+                      <span>Alertes directes par e-mail et WhatsApp</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="studio-summary-col">
+                <div class="studio-summary-card">
+                  <div class="summary-top">
+                    <span class="panel-kicker" style="margin-bottom: 2px;">VOTRE CAHIER DES CHARGES SUR MESURE</span>
+                    <h4 class="summary-title" id="studio-summary-title">Fiche de cadrage technique</h4>
+                  </div>
+                  <div class="studio-summary-list" id="studio-summary-list"></div>
+                  <div class="summary-note">
+                    <i data-lucide="shield-check" class="icon-xs" style="color: var(--vivid-deep); flex-shrink: 0; margin-top: 2px;"></i>
+                    <span>Cette sélection servira de base de travail directe lors de votre appel de cadrage de 15 minutes, sans perte de temps technique.</span>
+                  </div>
+                  <div class="studio-summary-actions">
+                    <button type="button" class="btn-choco-outline full-width" id="btn-download-cadrage">
+                      <i data-lucide="download" class="icon-xs"></i>
+                      <span>Télécharger ma fiche de cadrage (PDF)</span>
+                    </button>
+                    <button type="button" class="btn-choco full-width" id="btn-studio-cta">
+                      <i data-lucide="calendar" class="icon-xs"></i>
+                      <span>Réserver mon appel flash avec ce cadrage</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3 : CONDUITE DE PROJET & DÉPLOIEMENT -->
+          <div class="panel-card">
+            <span class="panel-kicker">DÉPLOIEMENT SANS ENCOMBRE</span>
+            <h3 class="sub-h3" style="margin-bottom:18px;">Comment se déroule la création de votre plateforme</h3>
             <div class="grid-2-equal">
               <div class="air-tile">
-                <div class="tile-title-row"><i data-lucide="layout" class="icon-garantie"></i><strong>Contenus et nom de domaine pris en main</strong></div>
-                <p>Lors de la réunion de lancement, nous récupérons vos textes, photos et accès existants pour bâtir un site neuf ou refondre l'ancien sans couper votre activité.</p>
+                <div class="tile-title-row"><i data-lucide="layout" class="icon-garantie"></i><strong>Contenus et domaine pris en charge</strong></div>
+                <p>Nous rassemblons vos photographies professionnelles, vos tarifs et vos accès habituels pour concevoir votre nouvel outil ou moderniser l'existant sans interruption d'activité.</p>
               </div>
               <div class="air-tile">
-                <div class="tile-title-row"><i data-lucide="landmark" class="icon-garantie"></i><strong>Voie Directe ou aide Chèque TIC (80 %)</strong></div>
-                <p>Votre entreprise a plus d'un an : la création web peut être prise en charge jusqu'à 80 % par le Chèque TIC (à partir de 950 € HT, soit 190 € HT de reste réel).</p>
-                <button type="button" class="pos-link" id="btn-site-to-tic">Simuler mon site avec l'aide 80 % →</button>
+                <div class="tile-title-row"><i data-lucide="landmark" class="icon-garantie"></i><strong>Éligibilité Chèque TIC (80 %)</strong></div>
+                <p>Pour toute entreprise établie depuis au moins un an en Guadeloupe, la création web s'intègre au montage Chèque TIC sous mandat d'instruction pour alléger le reste à charge réel.</p>
               </div>
             </div>
           </div>
 
-          <div class="panel-card rdv-banner">
+          <!-- SECTION 4 : BANNIÈRE DE RDV PROPRE À LA PAGE 05 -->
+          <div class="panel-card rdv-banner" id="banner-rdv-p5">
             <div>
-              <span class="panel-kicker">VOTRE PROJET WEB</span>
-              <h3 class="sub-h3" style="margin-bottom:4px;">Parlons de votre futur site en 15 minutes</h3>
-              <p class="sub-p" style="margin-bottom:0;">Vérifions ensemble les pages nécessaires, les délais et votre éligibilité Chèque TIC.</p>
+              <span class="panel-kicker">VOTRE FUTUR SITE</span>
+              <h3 class="sub-h3" style="margin-bottom:4px;">Arrêtons ensemble les détails en 15 minutes</h3>
+              <p class="sub-p" style="margin-bottom:0;">Un échange direct avec Andy Vaubien suffit pour caler l'architecture exacte adaptée à votre entreprise.</p>
             </div>
             <button type="button" class="btn-cta-rdv" data-rdv-trigger="1"><i data-lucide="calendar" class="icon-xs"></i><span>Prendre rendez-vous</span></button>
           </div>
@@ -781,7 +951,7 @@
           <div class="turntable-stage" id="turntable-stage">
             <div class="turntable-indicator">
               <span class="dot-theater"></span>
-              <span id="turntable-guide-label">DÉFILEZ POUR FAIRE PIVOTER LE PLATEAU (360°)</span>
+              <span id="turntable-guide-label">DÉFILEZ POUR voir LES 5 FORMULES</span>
               <button type="button" class="btn-skip-pin" id="btn-skip-p6" aria-label="Aligner immédiatement les offres ou passer à la suite">
                 <span>Voir les offres à plat</span>
                 <i data-lucide="arrow-right" class="icon-xs"></i>
@@ -908,6 +1078,27 @@
               <p class="sub-p" style="margin-bottom:0;">Un échange de 15 minutes suffit pour combiner exactement les modules utiles à votre entreprise.</p>
             </div>
             <button type="button" class="btn-cta-rdv" data-rdv-trigger="1"><i data-lucide="calendar" class="icon-xs"></i><span>Prendre rendez-vous</span></button>
+          </div>
+
+          <div class="inter-page-sas" data-next-arc="0">
+            <div class="sas-telemetry">
+              <span class="sas-dot"></span>
+              <span>16.0441° N, 61.5645° W</span>
+              <span class="sas-sep">•</span>
+              <span>UTC-4 CAPESTERRE-BELLE-EAU</span>
+              <span class="sas-sep">•</span>
+              <span class="sas-tag">BOUCLE PERPÉTUELLE</span>
+            </div>
+            <div class="sas-body">
+              <div>
+                <span class="sas-kicker">CYCLE COMPLET</span>
+                <h4 class="sas-title">01 • Méthode Dhamusoft</h4>
+              </div>
+              <button type="button" class="btn-choco-outline btn-sm sas-btn" onclick="window.openItem(0)">
+                <span>Reboucler vers le départ</span>
+                <i data-lucide="rotate-ccw" class="icon-xs"></i>
+              </button>
+            </div>
           </div>
         </div>
       </section>

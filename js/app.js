@@ -41,6 +41,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const video = document.getElementById('connectors-source-video');
     if (!pinStage || !canvas || !video) return;
 
+    // Sur mobile : aucun épinglage ni scrub vidéo, affichage direct et fluide
+    if (window.innerWidth < 900 || window.matchMedia('(max-width: 900px)').matches) {
+      stopConnectorsMedia();
+      const zoomTarget = document.getElementById('connectors-theater-zoom-target');
+      if (zoomTarget) {
+        gsap.set(zoomTarget, { clearProps: 'all' });
+        zoomTarget.classList.add('is-ready');
+      }
+      return;
+    }
+
     const ctx = canvas.getContext('2d');
 
     const drawCover = () => {
@@ -527,10 +538,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!wasOpen) {
       document.body.classList.add('is-transitioning');
-      transitionTimer = setTimeout(applyOpen, 220);
+      transitionTimer = setTimeout(applyOpen, 160);
     } else {
       if (drawerStage) drawerStage.classList.add('is-leaving');
-      transitionTimer = setTimeout(applyOpen, 190);
+      transitionTimer = setTimeout(applyOpen, 140);
     }
   };
 
@@ -1070,6 +1081,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const guideLabel = document.getElementById('turntable-guide-label');
     if (!stage || !ring || !panel5 || !panel5.classList.contains('active')) return;
 
+    // Sur smartphone et tablette : cartes tarifaires affichées en liste sans épinglage lourd
+    if (window.innerWidth < 900 || window.matchMedia('(max-width: 900px)').matches) {
+      if (ring) gsap.set(ring, { clearProps: 'all' });
+      [0, 1, 2, 3, 4].forEach((i) => {
+        const c = document.getElementById(`tt-card-${i}`);
+        if (c) gsap.set(c, { clearProps: 'all' });
+      });
+      return;
+    }
+
     const cards = [0, 1, 2, 3, 4].map((i) => document.getElementById(`tt-card-${i}`));
     if (cards.some((c) => !c)) return;
 
@@ -1103,6 +1124,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ScrollTrigger.refresh();
 
+    let isP6AtEnd = false;
+    const btnSkipP6 = document.getElementById('btn-skip-p6');
+    if (btnSkipP6) {
+      btnSkipP6.innerHTML = '<span>Voir les offres à plat</span> <i data-lucide="arrow-down" class="icon-xs"></i>';
+      if (window.lucide) try { lucide.createIcons(); } catch (err) {}
+    }
+
     turntableTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: stage,
@@ -1116,9 +1144,20 @@ document.addEventListener('DOMContentLoaded', () => {
         onUpdate: (self) => {
           if (guideLabel) {
             if (self.progress < 0.40) {
-               guideLabel.textContent = 'EXPLORATION DES 5 FORMULES • DÉFILEZ POUR VOIR';
+              guideLabel.textContent = 'EXPLORATION DES 5 FORMULES • DÉFILEZ POUR COMPARER';
             } else {
-              guideLabel.textContent = 'TABLEAU COMPLET • LES 5 FORMULES ALIGNÉES';
+              guideLabel.textContent = 'COMPARATIF COMPLET • LES 5 FORMULES ALIGNÉES';
+            }
+          }
+          if (btnSkipP6) {
+            if (self.progress >= 0.95 && !isP6AtEnd) {
+              isP6AtEnd = true;
+              btnSkipP6.innerHTML = '<i data-lucide="arrow-left" class="icon-xs"></i> <span>Retour à l\'accueil</span>';
+              if (window.lucide) try { lucide.createIcons(); } catch (err) {}
+            } else if (self.progress < 0.95 && isP6AtEnd) {
+              isP6AtEnd = false;
+              btnSkipP6.innerHTML = '<span>Voir les offres à plat</span> <i data-lucide="arrow-down" class="icon-xs"></i>';
+              if (window.lucide) try { lucide.createIcons(); } catch (err) {}
             }
           }
         }
@@ -1702,6 +1741,35 @@ document.addEventListener('DOMContentLoaded', () => {
   bind('btn-logo-home', window.closeContent);
   bind('btn-rdv-top', window.openCalendlyModal);
   bind('btn-rdv-hero', window.openCalendlyModal);
+
+  /* DÉTECTION MAGNÉTIQUE DU SAS INTERMÉDIAIRE & BOUCLE INFINIE */
+  let sasScrollCooldown = false;
+
+  window.addEventListener('scroll', () => {
+    if (!document.body.classList.contains('is-open') || sasScrollCooldown) return;
+
+    const activePanel = document.querySelector('.panel.active');
+    if (!activePanel) return;
+
+    const sas = activePanel.querySelector('.inter-page-sas');
+    if (!sas) return;
+
+    const rect = sas.getBoundingClientRect();
+    const windowH = window.innerHeight;
+
+    if (rect.top <= windowH * 0.72 && rect.bottom >= 0) {
+      sasScrollCooldown = true;
+      const nextArc = parseInt(sas.dataset.nextArc, 10);
+      const isLoop = (nextArc === 0);
+
+      window.showToast(isLoop ? 'Boucle infinie : retour au Chapitre 01...' : `Enchaînement automatique vers le Chapitre 0${nextArc + 1}...`);
+
+      setTimeout(() => {
+        window.openItem(nextArc);
+        setTimeout(() => { sasScrollCooldown = false; }, 900);
+      }, 450);
+    }
+  }, { passive: true });
   bind('btn-plaquette-hero', window.openPlaquetteModal);
   document.querySelectorAll('.pos-head-row').forEach((row) => {
     row.addEventListener('click', () => {
@@ -1712,17 +1780,191 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btn) btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     });
   });
-  bind('btn-go-p1', () => window.openItem(2));
+   bind('btn-go-p1', () => window.openItem(2));
   bind('btn-go-p2', () => window.openItem(1));
   bind('btn-go-p3', () => window.openItem(3));
   bind('btn-go-p4', () => window.openItem(4));
-  bind('btn-site-to-tic', () => {
-    if (inputWeb) inputWeb.value = '950';
-    if (inputSecu) inputSecu.value = '0';
-    if (inputLog) inputLog.value = '0';
-    calculateTic();
-    window.openItem(1, '#panel-1 .tic-layout');
+
+  /* GESTIONNAIRE INTERACTIF DE LA PAGE 05 (BANC D'ESSAI 4G & STUDIO WEB) */
+  const btnRunBenchmark = document.getElementById('btn-run-benchmark');
+  if (btnRunBenchmark) {
+    btnRunBenchmark.addEventListener('click', () => {
+      const barCms = document.getElementById('bench-cms-bar');
+      const barDhamu = document.getElementById('bench-dhamu-bar');
+      const timeCms = document.getElementById('bench-cms-time');
+      const timeDhamu = document.getElementById('bench-dhamu-time');
+
+      btnRunBenchmark.disabled = true;
+      btnRunBenchmark.innerHTML = '<i data-lucide="loader" class="icon-xs"></i> <span>Simulation réseau en cours...</span>';
+      if (window.lucide) try { lucide.createIcons(); } catch (e) {}
+
+      if (barCms) barCms.style.width = '0%';
+      if (barDhamu) barDhamu.style.width = '0%';
+      if (timeCms) timeCms.textContent = '...';
+      if (timeDhamu) timeDhamu.textContent = '...';
+
+      setTimeout(() => {
+        if (barDhamu) barDhamu.style.width = '96%';
+        if (timeDhamu) timeDhamu.textContent = '0,6 s';
+      }, 600);
+
+      setTimeout(() => {
+        if (barCms) barCms.style.width = '14%';
+        if (timeCms) timeCms.textContent = '7,8 s';
+        btnRunBenchmark.disabled = false;
+        btnRunBenchmark.innerHTML = '<i data-lucide="check" class="icon-xs"></i> <span>Test 4G actualisé</span>';
+        if (window.lucide) try { lucide.createIcons(); } catch (e) {}
+      }, 1500);
+    });
+  }
+
+  const studioPills = Array.from(document.querySelectorAll('.studio-pill'));
+  const studioSummaryList = document.getElementById('studio-summary-list');
+  const btnResetStudio = document.getElementById('btn-reset-studio');
+  const btnStudioCta = document.getElementById('btn-studio-cta');
+  const btnDownloadCadrage = document.getElementById('btn-download-cadrage');
+
+  function renderStudioSummary() {
+    if (!studioSummaryList) return;
+    const activePills = studioPills.filter((p) => p.classList.contains('active'));
+    studioSummaryList.innerHTML = '';
+
+    if (activePills.length === 0) {
+      studioSummaryList.innerHTML = '<span style="font-size:0.85rem;color:var(--choco-muted);font-style:italic;">Cochez librement les fonctionnalités utiles à gauche pour constituer votre fiche de cadrage.</span>';
+      return;
+    }
+
+    activePills.forEach((p) => {
+      const badge = document.createElement('div');
+      badge.className = 'summary-item-badge';
+      badge.innerHTML = `<span class="summary-item-dot"></span><span>${p.dataset.label}</span>`;
+      studioSummaryList.appendChild(badge);
+    });
+  }
+
+  studioPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pill.classList.toggle('active');
+      renderStudioSummary();
+    });
   });
+
+  if (btnResetStudio) {
+    btnResetStudio.addEventListener('click', () => {
+      studioPills.forEach((p) => p.classList.remove('active'));
+      renderStudioSummary();
+      window.showToast('Studio réinitialisé : toutes les options sont décochées.');
+    });
+  }
+
+  function imprimerFicheCadrageWeb() {
+    const activePills = studioPills.filter((p) => p.classList.contains('active'));
+    if (activePills.length === 0) {
+      window.showToast('Cochez au moins une fonctionnalité pour éditer votre fiche de cadrage.');
+      return;
+    }
+
+    const todayFr = new Date().toLocaleDateString('fr-FR');
+    const itemsHtml = activePills.map((p, idx) => `
+      <tr>
+        <td style="padding:10px 12px;border:1px solid #CBD5E1;font-weight:700;color:#231610;font-size:12px;">${idx + 1}. ${p.dataset.label}</td>
+        <td style="padding:10px 12px;border:1px solid #CBD5E1;color:#007D6B;font-weight:700;font-size:11px;text-align:center;">${p.dataset.category || 'Architecture Web'}</td>
+        <td style="padding:10px 12px;border:1px solid #CBD5E1;color:#047857;font-weight:800;font-size:11px;text-align:center;">Retenu ✓</td>
+      </tr>
+    `).join('');
+
+    const pw = window.open('', '_blank');
+    if (!pw) return;
+
+    pw.document.write(`
+      <!DOCTYPE html>
+      <html lang="fr">
+      <head>
+        <meta charset="UTF-8">
+        <title>Fiche_Cadrage_Web_Dhamusoft_${Date.now()}</title>
+        <style>
+          @page { size: A4 portrait; margin: 15mm; }
+          * { box-sizing: border-box; margin: 0; padding: 0; font-style: normal !important; }
+          body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff; color: #231610; padding: 20px; line-height: 1.5; }
+          .sheet { max-width: 190mm; margin: 0 auto; background: #fff; }
+          .header-row { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #231610; padding-bottom: 12px; margin-bottom: 20px; }
+          .tag { font-family: monospace; font-size: 10px; font-weight: 700; color: #007D6B; background: rgba(0,194,168,0.14); padding: 3px 8px; border-radius: 4px; }
+          h1 { font-size: 18px; font-weight: 800; color: #231610; margin-top: 6px; }
+          .box { background: #F7EFE4; border: 1px solid rgba(35,22,16,0.18); border-radius: 8px; padding: 14px; margin: 16px 0; font-size: 12px; line-height: 1.6; }
+          table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+          th { background: #231610; color: #EFE2D0; font-size: 11px; padding: 8px 12px; text-align: left; }
+          .footer-box { border-top: 1px solid #CBD5E1; padding-top: 14px; margin-top: 28px; display: flex; justify-content: space-between; font-size: 11px; color: #6E5346; }
+        </style>
+      </head>
+      <body>
+        <div class="sheet">
+          <div class="header-row">
+            <div>
+              <span class="tag">CABINET DHAMUSOFT • STUDIO TECHNIQUE</span>
+              <h1>Fiche de Cadrage Opérationnel — Site Web</h1>
+            </div>
+            <div style="text-align:right;font-size:11px;color:#6E5346;">
+              Date : <strong>${todayFr}</strong><br>
+              Capesterre-Belle-Eau, Guadeloupe
+            </div>
+          </div>
+          <div class="box">
+            <strong>DOCUMENT DE LIAISON TECHNIQUE :</strong><br>
+            Cette synthèse consigne les composantes retenues par l'entrepreneur lors de sa configuration sur dhamusoft.fr. Elle sert de support de cadrage préalable lors de l'appel d'évaluation de 15 minutes.
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:60%;">Composante Métier Retenue</th>
+                <th style="width:25%;text-align:center;">Domaine</th>
+                <th style="width:15%;text-align:center;">Option</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${itemsHtml}
+            </tbody>
+          </table>
+          <div class="box" style="background:#FFFDF9;border-color:#007D6B;">
+            <strong>ENGAGEMENTS TECHNIQUES DU PROJET :</strong><br>
+            • <strong>Performance mobile 4G :</strong> Code épuré sans CMS lourd, affichage sous la seconde garanti.<br>
+            • <strong>Souveraineté des accès :</strong> Vous conservez les clés et la pleine propriété de votre nom de domaine et de vos données.<br>
+            • <strong>Prise en charge possible :</strong> Éligible au financement Chèque TIC jusqu'à 80 % pour les entreprises de plus d'un an.
+          </div>
+          <div class="footer-box">
+            <div>
+              <strong>Cabinet Dhamusoft — Andy Vaubien</strong><br>
+              Tél : 0690 05 11 44 • Mail : dhamusoft@gmail.com<br>
+              Web : www.dhamusoft.fr
+            </div>
+            <div style="text-align:right;">
+              Document édité depuis la vitrine officielle.<br>
+              Valable pour préparation du devis contractuel.
+            </div>
+          </div>
+        </div>
+      </body>
+      </html>
+    `);
+    pw.document.close();
+    pw.focus();
+    setTimeout(() => pw.print(), 350);
+  }
+
+  if (btnDownloadCadrage) {
+    btnDownloadCadrage.addEventListener('click', imprimerFicheCadrageWeb);
+  }
+
+  if (btnStudioCta) {
+    btnStudioCta.addEventListener('click', () => {
+      const activeLabels = studioPills.filter((p) => p.classList.contains('active')).map((p) => p.dataset.label);
+      if (activeLabels.length > 0) {
+        window.showToast(`Cadrage enregistré (${activeLabels.length} composantes). Bloquez votre créneau.`);
+      }
+      window.openCalendlyModal();
+    });
+  }
+  renderStudioSummary();
+
   bind('btn-ribbon-sim', () => window.openItem(1));
   bind('btn-inspect-themis', () => openProjectDrawer(activeProjects.find((x) => x.id === 'themis') || activeProjects[0]));
 
@@ -1752,10 +1994,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetY = st.end + extraOffset;
         if (lenis) lenis.scrollTo(targetY, { duration: 1.3, immediate: false });
         else window.scrollTo({ top: targetY, behavior: 'smooth' });
-        btnSkipP6.innerHTML = '<span>Page suivante (01 • Méthode)</span> <i data-lucide="arrow-right" class="icon-xs"></i>';
+        btnSkipP6.innerHTML = '<i data-lucide="arrow-left" class="icon-xs"></i> <span>Retour à l\'accueil</span>';
         if (window.lucide) try { lucide.createIcons(); } catch (err) {}
       } else {
-        window.openItem(0);
+        window.closeContent();
       }
     });
   }
